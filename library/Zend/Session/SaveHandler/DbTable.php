@@ -346,13 +346,16 @@ class Zend_Session_SaveHandler_DbTable
             $data[$this->_lifetimeColumn] = $this->_getLifetime($rows->current());
 
             $this->update($data, $this->_getPrimary($id, self::PRIMARY_TYPE_WHERECLAUSE));
+            return true;
         } else {
             $data[$this->_lifetimeColumn] = $this->_lifetime;
 
-            $this->insert(array_merge($this->_getPrimary($id, self::PRIMARY_TYPE_ASSOC), $data));
+            if ($this->insert(array_merge($this->_getPrimary($id, self::PRIMARY_TYPE_ASSOC), $data))) {
+                return true;
+            }
         }
 
-        return true;
+        return false;
     }
 
     /**
